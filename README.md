@@ -1,44 +1,39 @@
-# Album Maker Website
+# MemsAlbum
 
-A small browser-based photo album creator. Choose photos from your device, flip through the album, and add text to the front and back covers. The repository also includes login, sign-up, and upgrade-plan demo pages.
+MemsAlbum is a browser-based photo album maker. Create an album with custom front and back covers, 10 photo pages and 20 captioned photo slots. Choose Classic, Digi cam, Photobooth or Polaroid to change the cover and photo treatments.
 
 ## Run locally
 
-This is a static website; it does not require Python, Node.js, a build step, or a backend. Use a local HTTP server rather than opening the page directly with `file://`, so the scripts and browser features load consistently.
+Requires Node.js 24 or newer. No package installation is needed.
 
-### Option 1: Python
+```sh
+git clone https://github.com/Ndozer/album-maker-website.git
+cd album-maker-website
+npm start
+```
 
-1. Install Python 3 if it is not already available.
-2. Clone the repository and enter its folder:
+Open [Album Maker](http://localhost:8000/album.html). Use the on-screen arrows, page picker, arrow keys or a horizontal swipe to turn pages.
 
-   ```bash
-   git clone https://github.com/Ndozer/album-maker-website.git
-   cd album-maker-website
-   ```
+## Save albums in Memory Bank
 
-3. Start a local server:
+You can edit an album as a guest. Create an account or sign in to save it to your private Memory Bank, where you can reopen or delete albums and manage your account.
 
-   ```bash
-   python -m http.server 8000
-   ```
+The server stores accounts and albums in `data/albums.sqlite` by default. Set `ALBUM_DB` to use a different database file. Use persistent storage for the database when you deploy. The local `.env` file and default database directory are excluded from Git.
 
-   On some systems, use `python3 -m http.server 8000` instead.
-4. Open [http://localhost:8000/album.html](http://localhost:8000/album.html) in a modern browser.
-5. Stop the server with `Ctrl+C` in the terminal when you are done.
+## Enable Google sign-in
 
-### Option 2: Visual Studio Code
+Create a Google OAuth web application and add the exact authorized redirect URI `http://localhost:8000/api/google/callback` for local development. Copy `.env.example` to `.env` and set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Restart the server. For a deployed app, set `APP_ORIGIN` to your public HTTPS origin and register that origin's `/api/google/callback` URI in Google Cloud. The server listens on localhost by default. Set `BIND_HOST` and `PORT` to suit your hosting setup.
 
-1. Open the repository folder in Visual Studio Code.
-2. Install the **Live Server** extension if needed.
-3. Right-click `album.html` and select **Open with Live Server**.
+Google and email/password accounts are separate. When an email/password account already exists for a Google email address, use the existing password to sign in. Email/password accounts can change their password while signed in. This project has no email delivery for address verification or password recovery.
 
-## Use the album
+## Upgrades
 
-- Select a photo slot to choose an image from your device. Images are previewed in the page; they are not uploaded or saved to a server.
-- Click or drag the pages to turn them. The left and right arrow keys also navigate pages.
-- Enter front- and back-cover text in the two fields below the album, then choose **Edit**.
-- Use **Login** and **Upgrade** to open the corresponding demo pages.
+The upgrade page previews the original one-time £2 and £4 page packs. A payment provider and page-pack fulfillment still need to be configured before enabling purchases.
 
-## Dependencies and limitations
+## Tests
 
-The page-flip effect uses jQuery and Turn.js, loaded from public CDNs when `album.html` runs. An internet connection is needed for those libraries and the Poppins font. The sign-in forms do not authenticate users, and the upgrade/payment buttons are demonstrations only; no account or payment service is configured.
+```sh
+npm test
+```
+
+The tests exercise signup and login validation, password storage, session rotation and expiration, cross-origin protection, login rate limiting, password changes, private album access and the Google callback with a mocked provider.

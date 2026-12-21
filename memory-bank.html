@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Memory Bank | MemsAlbum</title>
+    <link rel="stylesheet" href="/album.css">
+    <script type="module" src="/account.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="/"><span class="camera-icon" aria-hidden="true"></span> MemsAlbum</a>
+    <nav aria-label="Main navigation">
+        <a href="/album.html">Album Maker</a>
+        <a href="/memory-bank.html">Memory Bank</a>
+        <a href="/upgrade.html">Upgrades</a>
+    </nav>
+    <a class="button quiet" id="account-link" href="/login.html">Sign in</a>
+</header>
+<main class="shell">
+    <header class="intro studio-intro">
+        <div><h1>Memory Bank</h1><p>Reopen your saved albums or start a fresh one.</p></div>
+        <a class="button primary" href="/album.html">+ Create album</a>
+    </header>
+    <p id="status" role="status"></p>
+    <section class="panel" id="signed-out" hidden>
+        <h2>Sign in to find your albums</h2>
+        <a class="button primary" href="/login.html">Sign in</a>
+        <a class="button quiet" href="/signup.html">Create account</a>
+    </section>
+    <section id="bank" hidden>
+        <div id="album-list" class="album-grid"></div>
+        <div class="panel" id="empty" hidden><h2>Your shelf is empty</h2><p>Create an album and save it here.</p></div>
+        <details class="panel account">
+            <summary>Account settings</summary>
+            <p id="account-email"></p>
+            <form id="profile-form" method="post">
+                <label>Display name<input name="name" maxlength="80" required autocomplete="nickname"></label>
+                <button class="button quiet" type="submit">Update display name</button>
+            </form>
+            <form id="password-form" method="post" hidden>
+                <label>Current password<input type="password" name="current" autocomplete="current-password" maxlength="128" required></label>
+                <label>New password<input type="password" name="password" autocomplete="new-password" minlength="15" maxlength="128" required></label>
+                <p class="small">Use at least 15 characters. Changing your password signs out your other sessions.</p>
+                <button class="button quiet" type="submit">Change password</button>
+            </form>
+            <button class="button quiet" id="logout" type="button">Sign out</button>
+            <p class="status" id="account-status" role="status"></p>
+        </details>
+    </section>
+    <dialog id="delete-dialog">
+        <form method="dialog">
+            <h2>Delete this album?</h2>
+            <p>Deleting an album removes its photos and captions from your Memory Bank.</p>
+            <div class="actions">
+                <button class="button quiet" value="cancel" autofocus>Keep album</button>
+                <button class="button danger" value="delete">Delete album</button>
+            </div>
+        </form>
+    </dialog>
+</main>
+</body>
+</html>

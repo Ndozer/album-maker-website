@@ -1,158 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upgrade Package</title>
-    <style>
-        :root {
-            --primary-blue: #007bff;
-            --primary-blue-hover: #0056b3;
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-
-        h1 {
-            margin-bottom: 30px;
-            font-size: 2rem;
-        }
-
-        .frame {
-            display: flex;
-            gap: 20px;
-            max-width: 800px;
-            width: 100%;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .one,
-        .two {
-            background: var(--card-bg);
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 25px;
-            width: 280px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .one:hover,
-        .two:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        h3 {
-            margin-top: 0;
-            font-size: 1.4rem;
-            color: #111;
-        }
-
-        .price {
-            font-size: 1.8rem;
-            font-weight: bold;
-            margin: 10px 0 5px;
-            color: var(--primary-blue);
-        }
-
-        .period {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        button.pay-btn {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--primary-blue);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            margin-bottom: 12px;
-        }
-
-        button.pay-btn:hover {
-            background-color: var(--primary-blue-hover);
-        }
-
-        .gpay-container {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            min-height: 40px;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upgrades | MemsAlbum</title>
+    <link rel="stylesheet" href="/album.css">
+    <script type="module" src="/site.js"></script>
 </head>
 <body>
-    <h1>Upgrade Package</h1>
-    <div class="frame">
-        <div class="one">
-            <h3>20 Extra Album Pages</h3>
-            <p class="price">£2</p>
-            <p class="period">One-time payment</p>
-            <button class="pay-btn" onclick="processPayment(2)">Pay Card</button>
-            <div id="gpay-container-2" class="gpay-container"></div>
-        </div>
-        <div class="two">
-            <h3>40 Extra Album Pages</h3>
-            <p class="price">£4</p>
-            <p class="period">One-time payment</p>
-            <button class="pay-btn" onclick="processPayment(4)">Pay Card</button>
-            <div id="gpay-container-4" class="gpay-container"></div>
-        </div>
+<header class="site-header">
+    <a class="brand" href="/"><span class="camera-icon" aria-hidden="true"></span> MemsAlbum</a>
+    <nav aria-label="Main navigation">
+        <a href="/album.html">Album Maker</a>
+        <a href="/memory-bank.html">Memory Bank</a>
+        <a href="/upgrade.html">Upgrades</a>
+    </nav>
+    <a class="button quiet" id="account-link" href="/login.html">Sign in</a>
+</header>
+<main class="shell">
+    <header class="intro">
+        <h1>Room for more memories</h1>
+        <p>Compare page packs for your album.</p>
+    </header>
+    <div class="pricing">
+        <article class="panel plan">
+            <h2>Starter album</h2><p class="price">Free</p>
+            <ul><li>10 photo pages</li><li>20 photo slots</li><li>Custom covers and four album styles</li><li>Private Memory Bank with an account</li></ul>
+            <a class="button primary" href="/album.html">Open Album Maker</a>
+        </article>
+        <article class="panel plan">
+            <h2>20 extra pages</h2><p class="price">£2 <small>one-time</small></p>
+            <ul><li>20 additional pages</li><li>40 additional photo slots</li></ul>
+            <button class="button quiet" disabled>Checkout unavailable</button>
+        </article>
+        <article class="panel plan">
+            <h2>40 extra pages</h2><p class="price">£4 <small>one-time</small></p>
+            <ul><li>40 additional pages</li><li>80 additional photo slots</li></ul>
+            <button class="button quiet" disabled>Checkout unavailable</button>
+        </article>
     </div>
-
-    <script async src="https://pay.google.com/gp/p/js/pay.js"></script>
-    <script>
-        function processPayment(amount) {
-            alert(`Processing standard payment for £${amount}`);
-        }
-
-        window.onload = function () {
-            if (!window.google || !google.payments) {
-                return;
-            }
-
-            const paymentsClient = new google.payments.api.PaymentsClient({
-                environment: 'TEST',
-            });
-
-            const button2 = paymentsClient.createButton({
-                onClick: () => alert('Google Pay for £2 triggered'),
-                buttonColor: 'black',
-                buttonType: 'buy',
-            });
-            document.getElementById('gpay-container-2').appendChild(button2);
-
-            const button4 = paymentsClient.createButton({
-                onClick: () => alert('Google Pay for £4 triggered'),
-                buttonColor: 'black',
-                buttonType: 'buy',
-            });
-            document.getElementById('gpay-container-4').appendChild(button4);
-        };
-    </script>
+    <p class="billing-note">Page packs are currently a preview. No payment details are collected.</p>
+</main>
 </body>
 </html>

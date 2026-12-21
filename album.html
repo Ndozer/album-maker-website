@@ -1,78 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memories Album</title>
-    <link rel="stylesheet" href="album.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Album Maker | MemsAlbum</title>
+    <link rel="stylesheet" href="/album.css">
+    <script type="module" src="/album.js"></script>
 </head>
 <body>
-    <button class="login-btn" id="login">Login</button>
-    <button class="upgrade-btn" id="upgrade">Upgrade</button>
-
-    <div class="album">
-        <div class="cover" id="front-cover">
-            [ENTER FRONT COVER DETAILS]
-        </div>
-        <div>
-            <button class="add-photo">
-                <span>+</span>
-                <input type="file" accept="image/*">
-            </button>
-            <button class="add-photo">
-                <span>+</span>
-                <input type="file" accept="image/*">
-            </button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-            <button class="add-photo"><span>+</span><input type="file" accept="image/*"></button>
-        </div>
-        <div class="cover" id="back-cover">
-            [ENTER BACK COVER DETAILS]
-        </div>
+<header class="site-header">
+    <a class="brand" href="/"><span class="camera-icon" aria-hidden="true"></span> MemsAlbum</a>
+    <nav aria-label="Main navigation">
+        <a href="/album.html">Album Maker</a>
+        <a href="/memory-bank.html">Memory Bank</a>
+        <a href="/upgrade.html">Upgrades</a>
+    </nav>
+    <a class="button quiet" id="account-link" href="/login.html">Sign in</a>
+</header>
+<main class="shell">
+    <header class="intro studio-intro">
+        <div><h1>Album Maker</h1><p>Give your favourite photos a place to live.</p></div>
+        <button class="button primary" id="save" disabled>Save album</button>
+    </header>
+    <div class="studio">
+        <section class="viewer" aria-label="Album preview">
+            <div class="book-stage" id="book-stage">
+                <div class="book" id="book" data-style="classic"></div>
+            </div>
+            <div class="pager">
+                <button class="button quiet" id="prev" aria-label="Previous page">←</button>
+                <span id="page-label" aria-live="polite"></span>
+                <button class="button quiet" id="next" aria-label="Next page">→</button>
+            </div>
+            <div class="page-jump" id="page-jump" aria-label="Jump to page"></div>
+        </section>
+        <aside class="panel editor">
+            <h2>Make it yours</h2>
+            <label>Album title<input id="title" maxlength="90" value="Our favourite days"></label>
+            <label>Cover subtitle<input id="subtitle" maxlength="140" placeholder="A place, a date, a little note"></label>
+            <label>Back cover<input id="ending" maxlength="140" placeholder="Until next time…"></label>
+            <fieldset class="style-picker">
+                <legend>Album style</legend>
+                <label><input type="radio" name="style" value="classic" checked><span>Classic</span></label>
+                <label><input type="radio" name="style" value="digicam"><span>Digi cam</span></label>
+                <label><input type="radio" name="style" value="photobooth"><span>Photobooth</span></label>
+                <label><input type="radio" name="style" value="polaroid"><span>Polaroid</span></label>
+            </fieldset>
+            <p class="small">Styles change the cover and photo frames throughout your album.</p>
+            <p class="status" id="studio-status" role="status"></p>
+            <a href="/login.html" id="save-signin" target="_blank" rel="noopener" hidden>Sign in in a new tab</a>
+        </aside>
     </div>
-
-    <div class="controls">
-        <input id="title" type="text" placeholder="Title of album">
-        <input id="end-title" type="text" placeholder="Type end cover">
-        <button id="edit-btn">Edit</button>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
-    <script src="album.js"></script>
+    <input type="file" id="photo-input" accept="image/*" hidden>
+</main>
 </body>
 </html>

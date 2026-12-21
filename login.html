@@ -1,147 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px;
-        }
-
-        .layout {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 16px;
-            padding: 40px 30px;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .layout h1 {
-            color: #ffffff;
-            margin-bottom: 30px;
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            outline: none;
-            color: #ffffff;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        input[type="email"]::placeholder,
-        input[type="password"]::placeholder {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        input[type="email"]:focus,
-        input[type="password"]:focus {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
-        }
-
-        input[type="submit"] {
-            width: 100%;
-            padding: 14px;
-            background: #ffffff;
-            border: none;
-            border-radius: 8px;
-            color: #764ba2;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s ease, transform 0.1s ease;
-            margin-top: 5px;
-        }
-
-        input[type="submit"]:hover {
-            background: rgba(255, 255, 255, 0.9);
-            transform: translateY(-1px);
-        }
-
-        input[type="submit"]:active {
-            transform: translateY(0);
-        }
-
-        .links {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 8px;
-            font-size: 0.85rem;
-        }
-
-        a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        .signup-link {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .signup-link a {
-            font-weight: 600;
-            color: #ffffff;
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | MemsAlbum</title>
+    <link rel="stylesheet" href="/album.css">
+    <script type="module" src="/account.js"></script>
 </head>
 <body>
-    <div class="layout">
-        <h1>Login</h1>
-        <form>
-            <input type="email" placeholder="Enter Email" required>
-            <input type="password" placeholder="Enter Password" required>
-            <div class="links">
-                <a href="#">Forgot Password?</a>
-            </div>
-            <input type="submit" value="Login">
+<header class="site-header">
+    <a class="brand" href="/"><span class="camera-icon" aria-hidden="true"></span> MemsAlbum</a>
+    <nav aria-label="Main navigation">
+        <a href="/album.html">Album Maker</a>
+        <a href="/memory-bank.html">Memory Bank</a>
+        <a href="/upgrade.html">Upgrades</a>
+    </nav>
+    <a class="button quiet" id="account-link" href="/login.html">Sign in</a>
+</header>
+<main class="auth-layout">
+    <section class="panel auth" aria-labelledby="auth-title">
+        <h1 id="auth-title">Welcome back</h1>
+        <p>Sign in to open your Memory Bank.</p>
+        <form id="auth-form" data-mode="login" method="post">
+            <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+            <label>Password<input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+            <label class="check"><input type="checkbox" id="show-password"> Show password</label>
+            <button class="button primary" type="submit" disabled>Sign in</button>
         </form>
-        <div class="signup-link">
-            Don't have an account? <a href="signup.html">Sign up</a>
-        </div>
-    </div>
+        <div class="divider">or</div>
+        <button class="button quiet google" id="google" type="button" disabled>Continue with Google</button>
+        <p class="small" id="google-note" hidden>Google sign-in is currently unavailable.</p>
+        <p class="status" id="status" role="status"></p>
+        <p>New to MemsAlbum? <a href="/signup.html">Create an account</a></p>
+    </section>
+</main>
 </body>
 </html>
