@@ -4,7 +4,7 @@ MemsAlbum is a browser-based photo album maker. Create an album with custom fron
 
 ## GitHub Pages preview
 
-[Open the MemsAlbum guest preview](https://ndozer.github.io/album-maker-website/). You can add photos, edit covers and try all four styles. For sign-in and saved albums, run the full app below. The preview keeps edits in the current tab.
+[Open the MemsAlbum guest preview](https://ndozer.github.io/album-maker-website/). You can add photos, edit covers, try all four styles and [compare upgrade packs](https://ndozer.github.io/album-maker-website/upgrade.html). For sign-in and saved albums, run the full app below. The preview keeps edits in the current tab.
 
 ## Run locally
 

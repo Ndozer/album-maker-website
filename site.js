@@ -27,4 +27,6 @@ for (const link of document.querySelectorAll('.site-header nav a')) {
         link.setAttribute('aria-current', 'page');
     }
 }
-if (location.pathname === '/upgrade.html') session().catch(() => {});
+if (!document.body.hasAttribute('data-static-preview') && location.pathname === '/upgrade.html') {
+    session().catch(() => {});
+}
