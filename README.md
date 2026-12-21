@@ -2,6 +2,10 @@
 
 MemsAlbum is a browser-based photo album maker. Create an album with custom front and back covers, 10 photo pages and 20 captioned photo slots. Choose Classic, Digi cam, Photobooth or Polaroid to change the cover and photo treatments.
 
+## GitHub Pages preview
+
+[Open the MemsAlbum guest preview](https://ndozer.github.io/album-maker-website/). You can add photos, edit covers and try all four styles. For sign-in and saved albums, run the full app below. The preview keeps edits in the current tab.
+
 ## Run locally
 
 Requires Node.js 24 or newer. No package installation is needed.

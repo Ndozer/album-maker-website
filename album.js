@@ -7,7 +7,8 @@ const status = $('#studio-status');
 const picker = $('#photo-input');
 const fields = ['title', 'subtitle', 'ending'];
 const last = 11;
-let albumId = new URLSearchParams(location.search).get('id');
+const preview = document.body.hasAttribute('data-static-preview');
+let albumId = preview ? null : new URLSearchParams(location.search).get('id');
 let album = { title: $('#title').value, subtitle: '', ending: '', style: 'classic', photos: Array(20).fill(null) };
 let page = 0;
 let revision = 0;
@@ -266,9 +267,11 @@ async function init() {
 }
 
 render();
-if (albumId) $('#book-stage').inert = true;
-init().catch(error => {
-    status.textContent = error.message;
-    if (!albumId) save.disabled = false;
-    if (error.status === 401) $('#save-signin').hidden = false;
-}).finally(() => { $('#book-stage').inert = false; });
+if (!preview) {
+    if (albumId) $('#book-stage').inert = true;
+    init().catch(error => {
+        status.textContent = error.message;
+        if (!albumId) save.disabled = false;
+        if (error.status === 401) $('#save-signin').hidden = false;
+    }).finally(() => { $('#book-stage').inert = false; });
+}
