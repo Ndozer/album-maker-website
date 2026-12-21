@@ -334,7 +334,7 @@ export function createApp({ origin = 'http://localhost:8000', database = ':memor
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    const origin = process.env.APP_ORIGIN || 'http://localhost:8000';
+    const origin = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://localhost:8000';
     const port = Number(process.env.PORT || new URL(origin).port || 8000);
     const database = process.env.ALBUM_DB || fileURLToPath(new URL('data/albums.sqlite', import.meta.url));
     mkdirSync(dirname(database), { recursive: true });

@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: memsalbum
+    runtime: node
+    plan: 0.5c-512mb
+    autoDeployTrigger: off
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/session
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: BIND_HOST
+        value: 0.0.0.0
+      - key: ALBUM_DB
+        value: /var/data/albums.sqlite
+    disk:
+      name: memsalbum-data
+      mountPath: /var/data
+      sizeGB: 1

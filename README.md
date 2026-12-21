@@ -30,6 +30,12 @@ Create a Google OAuth web application and add the exact authorized redirect URI 
 
 Google and email/password accounts are separate. When an email/password account already exists for a Google email address, use the existing password to sign in. Email/password accounts can change their password while signed in. This project has no email delivery for address verification or password recovery.
 
+## Deploy the full app
+
+[Deploy MemsAlbum to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FNdozer%2Falbum-maker-website) opens the deployment setup in your Render account. Review the cost before creating the service. The Blueprint uses a paid web service and a 1 GB persistent disk so accounts and albums survive restarts and deploys.
+
+Open the URL shown in your Render dashboard after the service is live. Email/password sign-in works once the server is running. To enable Google sign-in, register that URL's `/api/google/callback` in Google Cloud and add the client ID and secret in Render's environment settings.
+
 ## Upgrades
 
 The upgrade page previews the original one-time £2 and £4 page packs. A payment provider and page-pack fulfillment still need to be configured before enabling purchases.
